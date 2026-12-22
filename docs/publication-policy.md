@@ -23,7 +23,7 @@ Where a protocol is withheld, the page says so. Withholding a method never chang
 
 ## What a reader can and cannot verify
 
-Because code, data, task sets, training procedures and the ledger are private, readers cannot reproduce experiments from this repository. Contamination checks and ledger integrity are author-reported, and so is the pre-registration timing of EXP-0001 to EXP-0045. From EXP-0046 on, except EXP-0051, EXP-0059 and EXP-0061, each pre-registration is committed by salted hash in [public-commitments/](../public-commitments/README.md) before it runs, and a ledger checkpoint fixes the private ledger's history. Readers can check internal consistency (for example, that p-values recompute from published paired counts) and test the claims independently on their own tasks and models.
+Because code, data, task sets, training procedures and the ledger are private, readers cannot reproduce experiments from this repository. Contamination checks and ledger integrity are author-reported, and so is the pre-registration timing of EXP-0001 to EXP-0045. From EXP-0046 on, except EXP-0051, EXP-0058, EXP-0059 and EXP-0061, each pre-registration is committed by salted hash in [public-commitments/](../public-commitments/README.md) before it runs, and a ledger checkpoint fixes the private ledger's history. Readers can check internal consistency (for example, that p-values recompute from published paired counts) and test the claims independently on their own tasks and models.
 
 ## Rules for adding a result
 
@@ -32,3 +32,5 @@ Because code, data, task sets, training procedures and the ledger are private, r
 3. Limitations are written before the interpretation is published.
 4. Status changes on the [roadmap](../ROADMAP.md) cite a ledger entry.
 5. Each public file is reviewed before release for withheld material.
+
+*2026-12-22: EXP-0052 to EXP-0058 are an open exception to rule 2. Their outcomes are stated in [EXPERIMENTS.md](../EXPERIMENTS.md#exp-0052-to-exp-0058), and their entries will follow.*

@@ -124,12 +124,12 @@ No adapter was trained, no final-test item was scored and nothing was promoted. 
 <tr>
 <td colspan="2" valign="top">
 
-**EXP-0059 · Lasting memory under a fixed bound**<br>
+**EXP-0059 · Choosing what to keep under a fixed memory bound**<br>
 SUPPORTED (first form)
 
-Two minds were each told about 128 keys but could keep at most 64. A frozen rule kept what the mind had used. It held **57 of 96** keys asked for later, against **45** for keep-the-newest and **48** for a random half. Counting a missing memory as wrong, it answered **50 of 96** on GLM-4.7-Flash and **55 of 96** on OLMo-3-7B-Instruct: **+10 and +13** over keep-the-newest and **+6 and +9** over the random half, against a bar of 3. Kept memories still worked about **21 and 41 hours** later, on both models.
+Two stored minds were each given synthetic facts about 128 named items (keys), but each bounded memory could keep only 64. A frozen rule kept what the mind had used. It held **57 of 96** keys asked for later, against **45** for keep-the-newest and **48** for a random half. Counting a missing memory as wrong, it answered **50 of 96** on GLM-4.7-Flash and **55 of 96** on OLMo-3-7B-Instruct: **+10 and +13** over keep-the-newest and **+6 and +9** over the random half, against a bar of 3. After real waits of about **21 and 41 hours** and a swap to the second model, both models still read the kept records, found by exact key, correctly. The records are stored data, so this shows that saved state survives restores, not that memory resists fading.
 
-A workload built so that past use predicts future use. When the future ran the other way, the rule kept less. The full archive behind the bound still grows. [Write-up](results/EXP-0059.md)
+A workload built so that past use predicts future use. When the future ran the other way, it kept **34 of 96** against **49** and **50**, a larger loss than its gain. With uniform demand it kept slightly fewer than every other bounded arm. The full archive behind the bound still grows. No public pre-registration commitment. [Write-up](results/EXP-0059.md)
 
 </td>
 </tr>
@@ -139,15 +139,15 @@ A workload built so that past use predicts future use. When the future ran the o
 **EXP-0061 · A keep rule that adapts when demand shifts**<br>
 NOT SUPPORTED · latest result
 
-A simulation with no model. A fading-memory version of EXP-0059's rule led the frozen rule by **+3.57 points** when demand shifted during the life, against a bar of **+8.0**. It was ahead on **66.25%** of shifted streams, against a bar of 75%. **8 of 16** gates missed.
+A simulation with no model. A fading-memory version of EXP-0059's rule led the frozen rule by **+3.57 points** when demand shifted during the life, against a bar of **+8.0**. It was ahead on **66.25%** of shifted streams, against a bar of 75%. **8 of 16** gates missed. No public pre-registration commitment.
 
-The adaptive rule is closed at this workload. EXP-0059's result stands. [Write-up](results/EXP-0061.md)
+The adaptive rule is closed at this workload. The same run showed a limit of EXP-0059's rule: when demand shifted during the life, it kept about 51% of the keys asked for, barely above keep-the-newest and the random half (about 50%) and below LRU (about 54%). [Write-up](results/EXP-0061.md)
 
 </td>
 </tr>
 </table>
 
-EXP-0052 to EXP-0058 are in the private ledger and fixed by the latest ledger checkpoint, but are not yet written up here.
+EXP-0052 to EXP-0058 are not yet written up here, so we state their outcomes now, as ledger checkpoint 136 fixes them: EXP-0052, which had a public pre-registration commitment and four public amendments, closed with a negative pre-registered decision on 2026-12-01; EXP-0053 to EXP-0057 were aborted before registration; EXP-0058 closed with its decision rule passed on 2026-12-10. Their full entries will follow ([outcomes table](EXPERIMENTS.md#exp-0052-to-exp-0058)).
 
 **Not yet shown:** transfer outside the registered task families, lossless memory growth or a bounded total memory footprint, a keep rule that adapts when demand shifts, a regrown skill that is accepted in quarantine and helps on unseen tasks, more than one training run per presentation, better breeders (generations that get better at producing successors), and recursive meta-improvement.
 
@@ -160,21 +160,21 @@ EXP-0052 to EXP-0058 are in the private ledger and fixed by the latest ledger ch
 | | |
 |---|---|
 | **Experiments written up here** | 53: 15 supported, 8 partial, 19 not supported, 2 inconclusive, 9 infrastructure ([ledger](EXPERIMENTS.md)). EXP-0052 to EXP-0058 are in the private ledger but not yet written up here |
-| **Negative results** | All kept: every not-supported, inconclusive and aborted experiment stays in the private ledger with its outcome. The public summaries of EXP-0052 to EXP-0058 are still to come |
+| **Negative results** | All kept in the private ledger with their outcomes. Of the seven experiments not yet written up here, EXP-0052 was negative, EXP-0053 to EXP-0057 were aborted and EXP-0058 was supported (see above) |
 | **Running estimate** | 58 percent after EXP-0047, down from 61 after EXP-0046. A subjective estimate, not a statistic ([odds log](ODDS.md)) |
-| **Latest result** | [EXP-0061](results/EXP-0061.md), a keep rule that adapts when demand shifts: not supported. In a simulation with no model, the fading-memory rule led EXP-0059's frozen rule by 3.57 points against a bar of 8.0 |
-| **Memory under a bound** | [EXP-0059](results/EXP-0059.md), first form: supported. Under a 64-record bound, a frozen use-based keep rule beat keep-the-newest and a random half, and kept memories still worked about 41 hours later on two models |
+| **Latest result** | [EXP-0061](results/EXP-0061.md), a keep rule that adapts when demand shifts: not supported. In a simulation with no model, the fading-memory rule led EXP-0059's frozen rule by 3.57 percentage points of the keys later asked for, against a bar of 8.0 |
+| **Memory under a bound** | [EXP-0059](results/EXP-0059.md), first form: supported. Under a 64-record bound, a frozen use-based keep rule beat keep-the-newest and a random half, on a workload built so that past use predicts future use. The kept records, found by exact key, were still read correctly about 41 hours later on two models; one built workload, no public pre-registration commitment |
 | **Cortex independence** | [EXP-0045](results/EXP-0045.md), one mind across two model families, first form: supported |
 | **Strongest growth result** | [EXP-0044](results/EXP-0044.md), gated multi-round growth: supported in 3 of 3 lineages |
 | **Built and first tested** | Mind ABI, Experience Bus, portable genome format, Cognitive Kernel v0 (tested together in EXP-0045) |
-| **Public commitments** | Ledger checkpoint [entry 136](public-commitments/ledger-checkpoints.json), with 137 entries, covering EXP-0001 to EXP-0059 and EXP-0061; its OpenTimestamps proof is pending. EXP-0059 and EXP-0061 had no public pre-registration commitments, so their timing is author-reported. The previous checkpoint, entry 116, is confirmed in Bitcoin block 974145. EXP-0051's role-draw v2, selection and final-test seed commitments are confirmed in Bitcoin blocks; the author reports the work each governs began after that block, which the proofs alone cannot show. Its three amendments were not published as separate commitments before their governed work ([write-up](results/EXP-0051.md), [how it works](#anchored-in-bitcoin)) |
-| **Next question** | Proposed, owner decision pending: keep EXP-0059's frozen rule as the main memory and test whether a second, slower tier can recover keys it evicted |
+| **Public commitments** | Ledger checkpoint [entry 136](public-commitments/ledger-checkpoints.json), with 137 entries, covering EXP-0001 to EXP-0059 and EXP-0061; its OpenTimestamps proof is pending. EXP-0058, EXP-0059 and EXP-0061 had no public pre-registration commitments, so their timing is author-reported. The previous checkpoint, entry 116, is confirmed in Bitcoin block 974145. EXP-0051's role-draw v2, selection and final-test seed commitments are confirmed in Bitcoin blocks; the author reports the work each governs began after that block, which the proofs alone cannot show. Its three amendments were not published as separate commitments before their governed work ([write-up](results/EXP-0051.md), [how it works](#anchored-in-bitcoin)) |
+| **Next question** | EXP-0060 is planned and not yet registered: memory inside the Cognitive Kernel, found by description when several stored facts compete, across a model swap. For bounded memory, proposed and owner decision pending: keep EXP-0059's frozen rule as the main memory and test whether a second, slower tier can recover keys it evicted |
 | **What we do not claim** | Not AGI. Not unrestricted self-improvement. We have no evidence that Ouroboros is sentient, and we make no such claim. |
 
 ### Known limits
 
 - **Model-specific presentation and skills.** In EXP-0050, a new presentation helped on familiar task families, but its regrown skill was refused in quarantine and the combined artifact regressed on unseen families.
-- **Bounded memory, one built workload.** EXP-0059's keep rule won on a workload built so that past use predicts future use. When the future ran the other way it kept less, an adaptive version did not fix that (EXP-0061), and the full archive behind the bound still grows.
+- **Bounded memory, one built workload.** EXP-0059's keep rule won on a workload built so that past use predicts future use. When the future ran the other way it kept less, a fading-memory version did not reach its bar when demand shifted during the life (EXP-0061), and the full archive behind the bound still grows.
 - **Narrow and short.** The growth result covers two rounds, inside one internally generated territory of programming tasks.
 - **Transfer unmeasured.** Gains outside the trained territory were not measured, and an earlier transfer test was negative ([EXP-0041](EXPERIMENTS.md#exp-0041)).
 - **Forgetting was measured, not zero.** It stayed below 0.01 on the forgetting probe for every accepted candidate. That does not rule out forgetting outside the probe.
@@ -208,7 +208,7 @@ Most of these ideas exist in earlier work ([PRIOR_ART.md](PRIOR_ART.md)), and Ou
 
 | Hypothesis | Status |
 |---|---|
-| A persistent individual with its own history and lineage | Partial: memory over a twelve-day synthetic run passed its gate; kernel built. Under a 64-record bound, memories kept by a frozen use-based rule still worked about 41 hours later and across a model swap (EXP-0059) |
+| A persistent individual with its own history and lineage | Partial: memory over a twelve-day synthetic run passed its gate; kernel built. Under a 64-record bound, records kept by a frozen use-based rule were still found by exact key and read correctly about 41 hours later and across a model swap, on a workload built so that past use predicts future use (EXP-0059) |
 | A replaceable cortex: behavior and capability survive a model swap | Partial: identity, memory, procedures and calibration survived a swap between two families (EXP-0045). EXP-0050 found that a re-presented frame helped on familiar families, but the combined artifact regressed on unseen ones |
 | Verified learning: changes are kept only when held-out checks say so | In use on one model (author-reported) |
 | Capability compilation: recurring reasoning becomes cheaper skills | Partial: narrow skills learned; transfer not shown |
@@ -218,11 +218,11 @@ Most of these ideas exist in earlier work ([PRIOR_ART.md](PRIOR_ART.md)), and Ou
 
 ## Latest results: EXP-0059 and EXP-0061
 
-EXP-0059 was classified SUPPORTED. Two minds were each told about 128 keys, but each bounded memory could keep at most 64. A frozen rule that keeps what the mind has used held 57 of the 96 keys asked for later, against 45 for keep-the-newest and 48 for a random half. Counting a missing memory as wrong, it answered 50 of 96 correctly on GLM-4.7-Flash and 55 of 96 on OLMo-3-7B-Instruct. That is 10 and 13 more than keep-the-newest and 6 and 9 more than the random half, against a bar of 3. At about 21 and 41 hours after the freeze, each model still answered at least 15 of 32 from kept memories, against a floor of 11. The workload was built so that past use predicts future use. When the future ran the other way, the rule kept 34 of 96 against 49 and 50. Full write-up: [results/EXP-0059.md](results/EXP-0059.md).
+EXP-0059 was classified SUPPORTED. Two minds were each told about 128 keys, but each bounded memory could keep at most 64. A frozen rule that keeps what the mind has used held 57 of the 96 keys asked for later, against 45 for keep-the-newest and 48 for a random half. Counting a missing memory as wrong, it answered 50 of 96 correctly on GLM-4.7-Flash and 55 of 96 on OLMo-3-7B-Instruct. That is 10 and 13 more than keep-the-newest and 6 and 9 more than the random half, against a bar of 3. Both models read the same kept records, so these are not two separate tests of the keep rule. They show that each model could use what was kept. At about 21 and 41 hours after the freeze, each model still answered at least 15 of 32 from kept memories, against a floor of 11. The kept records are stored data found by exact key, so the waits show that saved state survives restores, not that memory resists fading. The workload was built so that past use predicts future use. When the future ran the other way, the rule kept 34 of 96 against 49 and 50. Full write-up: [results/EXP-0059.md](results/EXP-0059.md).
 
-EXP-0061 was classified NOT SUPPORTED. In a simulation with no model, a fading-memory version of the same rule faced demand that shifts during the life. It led the frozen rule by 3.57 points against a bar of 8.0, and was ahead on 66.25% of shifted streams against a bar of 75%. Eight of sixteen gates missed. By the plan's own rule, the adaptive keep rule is closed at this workload, and EXP-0059's result stands. Full write-up: [results/EXP-0061.md](results/EXP-0061.md).
+EXP-0061 was classified NOT SUPPORTED. In a simulation with no model, a fading-memory version of the same rule faced demand that shifts during the life. It led the frozen rule by 3.57 points against a bar of 8.0, and was ahead on 66.25% of shifted streams against a bar of 75%. Eight of sixteen gates missed. By the plan's own rule, the adaptive keep rule is closed at this workload. The same run showed a limit of EXP-0059's rule: when demand shifted during the life, it kept about 51% of the keys asked for, barely above keep-the-newest and the random half (about 50%) and below LRU (about 54%). Full write-up: [results/EXP-0061.md](results/EXP-0061.md).
 
-Neither had a public pre-registration commitment, so their timing is author-reported. The previous result, [EXP-0051](results/EXP-0051.md), was inconclusive: its pre-registered rule stopped the run before training because the training dose could not be matched.
+Neither had a public pre-registration commitment, so their timing is author-reported. The project's usual step, publishing a commitment before the run, was not carried out for either experiment. The previous result, [EXP-0051](results/EXP-0051.md), was inconclusive: its pre-registered rule stopped the run before training because the training dose could not be matched.
 
 ## Cortex independence: EXP-0045
 
@@ -296,7 +296,7 @@ Full write-up: [results/EXP-0044.md](results/EXP-0044.md).
 | Validated working frame | Not supported in a first small test | [EXP-0049](results/EXP-0049.md): the selected frame still cost the new model and was not activated |
 | Re-presented working frame and regrown skill | Not supported | [EXP-0050](results/EXP-0050.md): the presentation helped on familiar families, but the combined artifact regressed on unseen families and both skills were refused in quarantine |
 | Skill regrowth on a second model | Inconclusive | [EXP-0051](results/EXP-0051.md): the training dose could not be matched; the pre-registered rule stopped the run before training or final testing |
-| Lasting memory under a fixed bound | Supported in a first test | [EXP-0059](results/EXP-0059.md): a frozen use-based keep rule beat keep-the-newest and a random half under a 64-record bound; kept memories worked about 41 hours later on two models; one built workload |
+| Choosing what to keep under a fixed memory bound | Supported in a first test | [EXP-0059](results/EXP-0059.md): a frozen use-based keep rule beat keep-the-newest and a random half under a 64-record bound; kept records, found by exact key, were read correctly about 41 hours later on two models; one built workload |
 | Adaptive keep rule under shifting demand | Not supported, simulation only | [EXP-0061](results/EXP-0061.md): a fading-memory rule gained 3.57 points against a bar of 8.0; closed at this workload |
 | Consumer-hardware mind | Long-term research direction | No fixed hardware target; full per-generation resource records start with EXP-0046 |
 | Recursive meta-improvement | Moonshot | Not started |
@@ -334,18 +334,18 @@ From EXP-0050 on, every public commitment, and from 2026-10-26 every ledger chec
 
 The first three proofs were submitted before the work they govern and confirmed after that work had begun, so for them the OpenTimestamps calendar receipt and the GitHub push time, not the block, show that they came first. From amendment 2 on, the work a commitment governs starts only after its block confirms.
 
-Each proof sits beside its file as `<name>.ots`. To check every proof against the Bitcoin block headers reported by two public block explorers, without running a node: `python3 public-commitments/anchors.py check public-commitments/experiments/*.ots public-commitments/ledger-checkpoints.json.ots`.
+Each proof sits beside its file as `<name>.ots`. To check every proof against the Bitcoin block headers reported by two public block explorers, without running a node: `python3 public-commitments/anchors.py check public-commitments/experiments/*.ots public-commitments/checkpoint-history/*.ots public-commitments/ledger-checkpoints.json.ots`.
 
 An anchor shows that a hash existed no later than the time its block was mined. It does not show how early the work began, it does not prove the private ledger is complete, and it does not make the ledger readable. Commitments before EXP-0050 rely on GitHub push times only. Details: [public commitments](public-commitments/README.md).
 
 ## What you can and cannot verify
 
-The raw data, task sets, training procedure, code and the experiment ledger itself are private. Numbers on these pages are copied from that author-maintained ledger. Contamination checks and ledger integrity are author-reported. Pre-registration timing is author-reported for EXP-0001 to EXP-0045; from EXP-0046 on, each pre-registration is committed here by hash before it runs. EXP-0051, EXP-0059 and EXP-0061 are the exceptions: they had no public pre-registration commitment, so their pre-registration timing is author-reported. For EXP-0051, only its role draw, a hash of its selection and its final-test seed were committed publicly.
+The raw data, task sets, training procedure, code and the experiment ledger itself are private. Numbers on these pages are copied from that author-maintained ledger. Contamination checks and ledger integrity are author-reported. Pre-registration timing is author-reported for EXP-0001 to EXP-0045; from EXP-0046 on, each pre-registration is committed here by hash before it runs. EXP-0051, EXP-0058, EXP-0059 and EXP-0061 are the exceptions: they had no public pre-registration commitment, so their pre-registration timing is author-reported. For EXP-0051, only its role draw, a hash of its selection and its final-test seed were committed publicly.
 
 | You can | You cannot |
 |---|---|
 | Check internal consistency, for example that the EXP-0044 p-values recompute from the published gained and lost task counts | Reproduce any experiment from this repository |
-| From EXP-0046 on, check that a revealed pre-registration field matches a commitment published before the run ([public commitments](public-commitments/README.md)) | Verify the pre-run timing of EXP-0001 to EXP-0045, which predate the commitments, or of EXP-0051, EXP-0059 and EXP-0061, which had no pre-registration commitment |
+| From EXP-0046 on, check that a revealed pre-registration field matches a commitment published before the run ([public commitments](public-commitments/README.md)) | Verify the pre-run timing of EXP-0001 to EXP-0045, which predate the commitments, or of EXP-0051, EXP-0058, EXP-0059 and EXP-0061, which had no pre-registration commitment |
 | See every experiment, including negative and inconclusive ones | Inspect the task sets, the training procedure or raw results |
 | For each confirmed proof from EXP-0050 on, check that the corresponding commitment file or ledger checkpoint existed no later than the confirming Bitcoin block | Read what an anchored hash commits to before its fields are revealed |
 | Test the claims independently on your own tasks and models | Rule out a trial run before a commitment; the author controls both the ledger and the timing |

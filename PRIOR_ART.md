@@ -158,6 +158,16 @@ The author describes it as a toy-level model, notes that much of the code was wr
 
 **How Ouroboros differs.** Skills in Ouroboros must be tied to a verifier, and the curriculum is driven by measured competence rather than by a model's proposal alone. Neither has been the subject of a published Ouroboros result yet.
 
+## Cache replacement policies
+
+*Belady, "A study of replacement algorithms for a virtual-storage computer," IBM Systems Journal, 1966. Vitter, "Random sampling with a reservoir," ACM Transactions on Mathematical Software, 1985. Megiddo and Modha, "ARC: A Self-Tuning, Low Overhead Replacement Cache," USENIX FAST, 2003.*
+
+**What they demonstrate.** Choosing what to drop from a fixed-size store is the classic cache replacement problem. Keep-the-newest, least recently used (LRU), least frequently used (LFU) and other frequency-based rules, reservoir sampling and adaptive policies such as ARC are long-established answers. Rules that keep often-used items are known to win when demand favors those items.
+
+**Overlap.** EXP-0059 and EXP-0061 compare a use-based keep rule, which belongs to the frequency-based family, against keep-the-newest, LRU, a seeded random sample and ARC.
+
+**How Ouroboros differs.** It claims no new caching method. What those experiments add is narrow: whether the records one such rule keeps are still read correctly by two models after real restores and a model swap.
+
 ## Consciousness indicator research
 
 *Butlin et al., "Consciousness in Artificial Intelligence: Insights from the Science of Consciousness," [arXiv:2308.08708](https://arxiv.org/abs/2308.08708), 2023. Wilterson and Graziano, "The attention schema theory in a neural network agent," [PNAS 2021](https://www.pnas.org/doi/10.1073/pnas.2102421118).*
