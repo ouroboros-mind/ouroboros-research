@@ -57,6 +57,13 @@
       "entries": 117,
       "covers": "EXP-0001 to EXP-0051: 51 pre-registrations, 12 pre-registration amendments, 51 outcome records (49 completed, 2 aborted), 2 generation records and 1 baseline record",
       "entry_sha256": "93d213c03f72ef42e89596eeba5781978b57e78c05660e3710055aa3a63bb3c4"
+    },
+    {
+      "date": "2026-12-22",
+      "seq": 136,
+      "entries": 137,
+      "covers": "EXP-0001 to EXP-0059 and EXP-0061 (EXP-0060 has no entry yet): 55 pre-registrations, 16 pre-registration amendments, 3 run-start records, 60 outcome records (53 completed, 7 aborted), 2 generation records and 1 baseline record. Five of the aborted experiments, EXP-0053 to EXP-0057, stopped before registration and have only an outcome record",
+      "entry_sha256": "1a55764af22adb044ab6cafaa6872b0276afa45a485f236e7bec98458ddb17d9"
     }
   ]
 }

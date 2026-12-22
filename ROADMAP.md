@@ -10,7 +10,9 @@ The public roadmap is organized around research questions, not features. Each st
 
 - **Partial.** A long-horizon memory gate passed on synthetic text: the model wrote its own memory from twelve days of documents, kept corrections, and gave identical answers after its memory moved to a clean store ([EXP-0031](EXPERIMENTS.md#exp-0031) to [EXP-0033](EXPERIMENTS.md#exp-0033)).
 - **Built and first tested (EXP-0045):** Cognitive Kernel v0, the Experience Bus and a portable genome format.
-- **Not yet shown:** the same on real-world text, on long histories, or for learned capability across model families (Stage E). EXP-0047 preserved continuity in one mature-mind migration but lost capability.
+- **Supported in a first test (EXP-0059):** under a bound of 64 records for 128 keys, a frozen keep rule that keeps what the mind has used beat keep-the-newest and a random half. Kept memories still worked about 21 and 41 hours later, on two models ([EXP-0059](results/EXP-0059.md)). The workload was built so that past use predicts future use.
+- **Not supported, simulation only (EXP-0061):** a fading-memory version of that rule did not keep up when demand shifted ([EXP-0061](results/EXP-0061.md)).
+- **Not yet shown:** the same on real-world text, on long histories, or for learned capability across model families (Stage E). Lossless memory growth and a bounded total footprint are not shown either. EXP-0047 preserved continuity in one mature-mind migration but lost capability.
 
 ## Stage B: Lifelong learning
 
@@ -41,7 +43,7 @@ The public roadmap is organized around research questions, not features. Each st
 - **Partial.** EXP-0048 regrew a cache only from the new model's verified passes. It lifted the mind's frame from 293 to 351 of 400 held-out tasks and beat the raw model's 326. The frame without the cache scored 293, an 8.25-point cost that failed the frame-cost gate.
 - **Not supported.** EXP-0049 selected a model-specific frame by a frozen rule, but it scored 311 against 340 of 400 for raw. Its cache reached 344. In post hoc, ungated comparisons against raw, that result was a tie and the old full frame with the same cache reached 359. The candidate was not activated.
 - **Not supported.** EXP-0050 re-presented the same stored mind through a frozen selection rule. On familiar task families, the presentation scored above raw and its regrown skill added a small gain. Both regrown skills were refused in quarantine, and the combined artifact regressed on unseen families.
-- **Latest result, inconclusive.** [EXP-0051](results/EXP-0051.md) stopped before training by its own pre-registered rule because the training dose could not be matched. No final-test item was scored, nothing was promoted and the stored mind is unchanged. Next question: not yet announced.
+- **Inconclusive.** [EXP-0051](results/EXP-0051.md) stopped before training by its own pre-registered rule because the training dose could not be matched. No final-test item was scored, nothing was promoted and the stored mind is unchanged. Next question: not yet announced.
 
 ## Stage F: Intelligence density
 
@@ -70,7 +72,10 @@ The public roadmap is organized around research questions, not features. Each st
 5. EXP-0048: regrow and validate a skill from the new model's own verified experience (done: partial; skill regrowth passed, frame-cost gate failed).
 6. EXP-0049: find and validate the costly parts of the working frame per model (done: not supported; the selected frame still cost the new model).
 7. EXP-0050: re-present the frame and regrow skills inside each presentation (done: not supported; the combined artifact regressed on unseen families and both skills were refused in quarantine).
-8. EXP-0051: regrow the skill on a second model (inconclusive; the pre-registered rule stopped the run before training because the training dose could not be matched). Next question: not yet announced.
+8. EXP-0051: regrow the skill on a second model (inconclusive; the pre-registered rule stopped the run before training because the training dose could not be matched).
+9. EXP-0052 to EXP-0058: recorded in the private ledger; public write-ups to come.
+10. EXP-0059: lasting memory under a fixed bound (done: first form supported).
+11. EXP-0061: a keep rule that adapts when demand shifts (done: not supported, simulation only). Proposed next, owner decision pending: a second, slower memory tier that can recover evicted keys.
 
 ## Planned demonstrations
 

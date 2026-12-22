@@ -1,9 +1,11 @@
 # Results
 
-Detailed write-ups of selected experiments. Every experiment, including the negative ones, has an entry in the [public ledger](../EXPERIMENTS.md). A result gets its own page here when it changes what the program believes or does next.
+Detailed write-ups of selected experiments. Every experiment, including the negative ones, has an entry in the [public ledger](../EXPERIMENTS.md), except EXP-0052 to EXP-0058, whose entries are not yet written. A result gets its own page here when it changes what the program believes or does next.
 
 | Result | Date | Outcome | One line |
 |---|---|---|---|
+| [EXP-0061](EXP-0061.md) | 2026-12-22 | NOT SUPPORTED | In a simulation with no model, a fading-memory version of EXP-0059's keep rule led the frozen rule by 3.57 points on shifting demand, against a bar of 8.0. It was ahead on 66.25% of shifted streams against a bar of 75%, and 8 of 16 gates missed |
+| [EXP-0059](EXP-0059.md) | 2026-12-21 | SUPPORTED | Under a 64-record bound, a frozen use-based keep rule held 57 of 96 keys asked for later, against 45 for keep-the-newest and 48 for a random half. It answered 50 and 55 of 96 correctly on two models, and kept memories still worked about 21 and 41 hours later; first form |
 | [EXP-0051](EXP-0051.md) | 2026-11-01 | INCONCLUSIVE | Stopped before training by its own pre-registered rule: equal example counts did not yield matched token counts. No adapter was trained, no final-test item was scored and the stored mind is unchanged |
 | [EXP-0050](EXP-0050.md) | 2026-10-28 | NOT SUPPORTED | A frozen rule chose one presentation of the stored mind before the test. It scored 734 against a raw reference of 670.5 on 800 fresh tasks, and its regrown skill reached 744. Both regrown skills were refused in quarantine. On 200 unseen tasks, the combined artifact scored 141 against raw's 156; the familiar-family gain did not transfer |
 | [EXP-0049](EXP-0049.md) | 2026-10-24 | NOT SUPPORTED | A frozen selection rule removed two frame parts, but the validated frame scored 311 against raw's 340 of 400. Its regrown cache reached 344. In post hoc, ungated comparisons against raw, that was a tie and the old full frame with the same cache reached 359; first form |

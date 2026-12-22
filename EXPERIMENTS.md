@@ -2,9 +2,9 @@
 
 This is the public summary of the Ouroboros experiment ledger. The private ledger is append-only and hash-chained, and every experiment is pre-registered before it runs. Rejected, null and aborted runs stay in the record. Negative results are evidence.
 
-The ledger itself, the task sets, the training procedure and raw results are private. Pre-registration timing and ledger integrity are author-reported and cannot be verified from this repository. The author reports that, from EXP-0046 on, pre-registrations were committed by hash before they ran, except EXP-0051's; from EXP-0050 on, those commitments, and from 2026-10-26 the ledger checkpoints, are also submitted to OpenTimestamps. Once a proof confirms in a Bitcoin block, it makes the corresponding record tamper-evident ([how it works](README.md#anchored-in-bitcoin)). See [what you can and cannot verify](README.md#what-you-can-and-cannot-verify).
+The ledger itself, the task sets, the training procedure and raw results are private. Pre-registration timing and ledger integrity are author-reported and cannot be verified from this repository. The author reports that, from EXP-0046 on, pre-registrations were committed by hash before they ran, except EXP-0051's, EXP-0059's and EXP-0061's; from EXP-0050 on, those commitments, and from 2026-10-26 the ledger checkpoints, are also submitted to OpenTimestamps. Once a proof confirms in a Bitcoin block, it makes the corresponding record tamper-evident ([how it works](README.md#anchored-in-bitcoin)). See [what you can and cannot verify](README.md#what-you-can-and-cannot-verify).
 
-This page lists **every** experiment, in order, including the failures. Where a protocol touches material under IP review, the entry gives a safe summary and says so. Dates are pre-registration dates (UTC).
+This page lists **every** experiment, in order, including the failures. For now, EXP-0052 to EXP-0058 are the exception: they are in the private ledger and fixed by the latest [ledger checkpoint](public-commitments/ledger-checkpoints.json), but their entries here are not yet written. Where a protocol touches material under IP review, the entry gives a safe summary and says so. Dates are pre-registration dates (UTC).
 
 ## Outcome labels
 
@@ -19,11 +19,13 @@ Labels follow each experiment's pre-registered decision rule, not how useful the
 | **INFRASTRUCTURE** | Measurement, tooling or calibration work. Not a capability claim |
 | **PENDING** | Pre-registered, has not run. Not counted in the totals |
 
-## Totals (EXP-0001 to EXP-0051)
+## Totals (EXP-0001 to EXP-0051, EXP-0059 and EXP-0061)
 
 | SUPPORTED | PARTIAL | NOT SUPPORTED | INCONCLUSIVE | INFRASTRUCTURE | Total |
 |---:|---:|---:|---:|---:|---:|
-| 14 | 8 | 18 | 2 | 9 | 51 |
+| 15 | 8 | 19 | 2 | 9 | 53 |
+
+EXP-0052 to EXP-0058 are not yet written up here, so they are not counted. EXP-0060 has no ledger entry yet.
 
 Experiments vary widely in scope, and seeds within an experiment are not independent replications, so these counts are not a success rate.
 
@@ -85,6 +87,8 @@ Experiments vary widely in scope, and seeds within an experiment are not indepen
 | [EXP-0049](#exp-0049) | 2026-10-24 | Validating the working frame | NOT SUPPORTED |
 | [EXP-0050](#exp-0050) | 2026-10-28 | Re-presenting the working frame | NOT SUPPORTED |
 | [EXP-0051](#exp-0051) | 2026-10-31 | Regrowing the skill on a second model | INCONCLUSIVE |
+| [EXP-0059](#exp-0059) | 2026-12-19 | Lasting memory under a fixed bound | SUPPORTED |
+| [EXP-0061](#exp-0061) | 2026-12-21 | A keep rule that adapts when demand shifts | NOT SUPPORTED |
 
 ---
 
@@ -500,6 +504,28 @@ Goal: show that the persistent mind, not the model, is the individual.
 - **Next question.** Not yet announced.
 - **Full write-up.** [results/EXP-0051.md](results/EXP-0051.md)
 
+*Note, 2026-12-22: EXP-0052 to EXP-0058 are recorded in the private ledger and fixed by ledger checkpoint 136, but their entries here are not yet written. EXP-0060 has no ledger entry yet. The two entries below are published ahead of them.*
+
+## Memory under a bound
+
+Goal: a mind that cannot keep everything still keeps what it will need, and what it keeps still works later and on a new model.
+
+### EXP-0059
+2026-12-19 · SUPPORTED
+- **Question.** When a mind can keep only half of what it is told, does keeping what it has actually used beat keeping the newest records or a random half, and do the kept memories still work about one and two days later, on the old model and on a new one?
+- **Result.** Classified SUPPORTED. A no-model feasibility stage passed first: on 400 held simulated streams, the frozen use-based keep rule led keep-the-newest by 10.19 points and a seeded random sample by 10.39 points (bar 5.0), and was strictly ahead on 365 and 357 of 400 streams (bar 75%). Two minds then each lived one sealed stream of 560 events about 128 keys, with at most 64 records in each bounded memory. The state was frozen and probed right after the freeze, about 21 hours later and about 41 hours later, on GLM-4.7-Flash (A) and OLMo-3-7B-Instruct (B), with no training. The keep rule held 57 of 96 primary keys, against 45 for keep-the-newest, 48 for the random sample and 53 for LRU (reported only). Counting a missing memory as wrong, it answered 50 of 96 correctly on A and 55 of 96 on B: 10 and 13 more than keep-the-newest and 6 and 9 more than the random sample, against a bar of 3. At about 21 and 41 hours, the kept and correct answers were 20 and 15 of 32 on A and 23 and 15 on B, against a floor of 11. The full-archive ceiling scored 85 on A and 90 on B, so the no-loss check on the new model passed. The bound held, integrity was exact, a restart on B and a second import on A changed no answer for the worse, and every per-mind check passed. When the future ran against past use, the keep rule kept 34 of 96 against 49 and 50; when demand was uniform, it had no edge. The full archive behind the bounded memories grew to about 1.87 MB per mind. There was no public pre-registration commitment, so its timing is author-reported.
+- **What changed.** A frozen use-based keep rule beat keep-the-newest and a random half under a 64-record bound, and the kept memories survived real waits of about 41 hours and a model swap, on a workload built so that past use predicts future use.
+- **Next question.** Can a version of the rule that adapts during the life keep up when demand shifts?
+- **Full write-up.** [results/EXP-0059.md](results/EXP-0059.md)
+
+### EXP-0061
+2026-12-21 · NOT SUPPORTED
+- **Question.** In the same world as EXP-0059's feasibility stage, with demand that shifts during the life, does a fading-memory version of EXP-0059's keep rule keep clearly more of what a shifted future asks for, and keep the old rule's edge when demand does not shift?
+- **Result.** Classified NOT SUPPORTED: 8 of 16 gates missed. This was a CPU simulation with no model call and no live mind, run once on 400 held streams for each of four demand patterns. The fade rate was chosen on development streams from a grid fixed in advance and landed at its edge. On abrupt and gradual shifts together, the fading rule led EXP-0059's rule by 3.57 points, against a bar of 8.0, and was ahead on 66.25% of streams, against a bar of 75%. The abrupt-shift gate missed by 0.036 points (+3.96 against +4.0) and the gradual-drift gate by more (+3.18). With steady demand it kept its lead over keep-the-newest (+7.24) and the random sample (+7.74), and lost 2.49 points to EXP-0059's rule, inside the allowed 3.0. After a short burst its lead over keep-the-newest and the random sample fell to +4.13 and +3.87, under the bar of 5.0. Over all four patterns it was only 1.00 point ahead of EXP-0059's rule and 1.14 ahead of LRU, against a bar of 3.0. Every arm stayed between about 50% and 60% of the primary keys, against 75% for a reference that knows the hot half. Integrity passed in all four cells, and the development confirmation had predicted the same eight misses. There was no public pre-registration commitment, so its timing is author-reported.
+- **What changed.** By the plan's own rule, the adaptive keep rule is closed at this workload. EXP-0059's result stands.
+- **Next question.** Proposed, owner decision pending: keep EXP-0059's frozen rule as the main memory, and test whether a second, slower tier can recover keys it evicted.
+- **Full write-up.** [results/EXP-0061.md](results/EXP-0061.md)
+
 ---
 
 ## How to read this ledger
@@ -507,4 +533,4 @@ Goal: show that the persistent mind, not the model, is the individual.
 - One-line results compress pre-registered decisions. Each result states the decision first; favorable details underneath a negative decision do not change its label.
 - Benchmark contents, private task sets, prompts, datasets, adapter weights and training settings are not published.
 - New entries are appended at the bottom and the totals are updated. Old entries are never rewritten. Corrections are added as dated notes.
-- From EXP-0046 on, each pre-registration is committed by hash in [public-commitments/](public-commitments/README.md) before it runs. EXP-0051 is the exception: it had no public pre-registration commitment, so its pre-registration timing is author-reported; only its role draw, a hash of its selection and its final-test seed were committed publicly.
+- From EXP-0046 on, each pre-registration is committed by hash in [public-commitments/](public-commitments/README.md) before it runs. EXP-0051 is an exception: it had no public pre-registration commitment, so its pre-registration timing is author-reported; only its role draw, a hash of its selection and its final-test seed were committed publicly. EXP-0059 and EXP-0061 had no public commitment either, so their timing is author-reported.
